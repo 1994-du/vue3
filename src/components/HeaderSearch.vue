@@ -1,6 +1,6 @@
 <template>
     <el-tooltip :content="$t('topbar.searchMenu')" placement="bottom">
-        <button type="button" class="header-search" :aria-label="$t('topbar.searchMenu')">
+        <button type="button" class="header-search" :aria-label="$t('topbar.searchMenu')" @click="handleClick">
             <el-icon><Search /></el-icon>
             <span class="header-search__label">{{ $t('common.search') }}</span>
             <kbd>{{ currentKey }} F</kbd>
@@ -11,6 +11,14 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { Search } from '@element-plus/icons-vue'
+
+const emit = defineEmits<{
+    click: [event: MouseEvent]
+}>()
+
+const handleClick = (event: MouseEvent) => {
+    emit('click', event)
+}
 
 const currentKey = ref('Ctrl')
 

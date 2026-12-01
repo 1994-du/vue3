@@ -62,6 +62,10 @@ export interface LocaleMessages {
         searchMenuPlaceholder: string
         searchMenu: string
         noMatchMenu: string
+        noSearchableMenu: string
+        searchHint: string
+        navigateResults: string
+        openResult: string
         switchToLight: string
         switchToDark: string
     }
@@ -168,9 +172,13 @@ const zhCn: I18nSchema = {
         collapseNav: '收起导航',
         openSearch: '打开搜索',
         closeSearch: '关闭搜索',
-        searchMenuPlaceholder: '搜索菜单名称',
+        searchMenuPlaceholder: '搜索页面、路径或组件',
         searchMenu: '搜索菜单',
         noMatchMenu: '未找到匹配菜单',
+        noSearchableMenu: '暂无可搜索页面',
+        searchHint: '搜索页面名称、路径或组件',
+        navigateResults: '移动',
+        openResult: '打开',
         switchToLight: '切换浅色模式',
         switchToDark: '切换深色模式'
     },

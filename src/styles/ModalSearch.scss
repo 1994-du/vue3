@@ -44,6 +44,23 @@
     font-size: 16px;
 }
 
+.modal_escape {
+    min-width: 30px;
+    height: 22px;
+    padding: 0 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--text-tertiary);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xs);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    line-height: 1;
+}
+
 .modal_close {
     width: 32px;
     height: 32px;
@@ -88,16 +105,92 @@
     background: var(--brand-soft);
 }
 
-.modal_item span {
+.modal_item.is-active {
+    color: var(--brand-hover);
+    background: var(--brand-soft);
+}
+
+.modal_item__icon {
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    color: var(--brand);
+    background: var(--surface-subtle);
+    border-radius: var(--radius-sm);
+}
+
+.modal_item__body {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.modal_item__body strong,
+.modal_item__body small {
     overflow: hidden;
-    font-size: 14px;
-    font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
+.modal_item__body strong {
+    color: inherit;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.modal_item__body small {
+    color: var(--text-tertiary);
+    font-size: 11px;
+    font-weight: 400;
+}
+
 .modal_item .el-icon {
     flex-shrink: 0;
+}
+
+.modal_item__arrow {
+    margin-left: 12px;
+    color: var(--text-tertiary);
+}
+
+.modal_footer {
+    min-height: 40px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--text-tertiary);
+    border-top: 1px solid var(--border-color);
+    font-size: 11px;
+}
+
+.modal_footer > span:last-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.modal_footer kbd {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xs);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    line-height: 1;
 }
 
 .modal_empty {
@@ -114,5 +207,10 @@
 
     .modal_inner {
         max-height: calc(100vh - 24px);
+    }
+
+    .modal_escape,
+    .modal_footer {
+        display: none;
     }
 }

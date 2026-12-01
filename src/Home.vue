@@ -15,12 +15,9 @@
                 collapsed: effectiveMenuCollapse,
                 'mobile-open': isMobileMenuOpen
             }">
-            <button type="button" class="layout_menu_logo" @click="goHome">
-                <span class="brand-mark">KE</span>
-                <span v-show="!effectiveMenuCollapse" class="brand-copy">
-                    <strong>Knowledge Engine</strong>
-                    <small>Workspace</small>
-                </span>
+            <button type="button" class="layout_menu_logo" aria-label="Knowledge Engine" @click="goHome">
+                <span class="brand-mark" aria-hidden="true">KE</span>
+                <span v-show="!effectiveMenuCollapse" class="brand-copy">Knowledge Engine</span>
             </button>
 
             <div class="menu_scroll_container" ref="menuScrollContainerRef">
@@ -72,7 +69,6 @@
                             </el-avatar>
                             <span class="user-copy">
                                 <strong>{{ userInfoStore.userInfo.name || $t('topbar.user') }}</strong>
-                                <small>{{ $t('topbar.currentAccount') }}</small>
                             </span>
                             <el-icon class="user-chevron"><ArrowDown /></el-icon>
                         </button>

@@ -76,6 +76,25 @@ export interface LocaleMessages {
         uploadSuccess: string
         uploadFailed: string
     }
+    notFound: {
+        title: string
+        description: string
+        path: string
+        backHome: string
+    }
+    commitLog: {
+        title: string
+        branch: string
+        message: string
+        author: string
+        date: string
+        empty: string
+        loadFailed: string
+        pagination: string
+        page: string
+        previous: string
+        next: string
+    }
     table: {
         index: string
         actions: string
@@ -165,6 +184,25 @@ const zhCn: I18nSchema = {
         requestFailed: '请求失败',
         uploadSuccess: '文件上传成功',
         uploadFailed: '文件上传失败'
+    },
+    notFound: {
+        title: '页面不存在',
+        description: '链接可能已失效，或者地址输错了。',
+        path: '访问地址',
+        backHome: '返回首页'
+    },
+    commitLog: {
+        title: '提交记录',
+        branch: '分支',
+        message: '提交',
+        author: '提交者',
+        date: '时间',
+        empty: '暂无提交记录。',
+        loadFailed: '提交记录加载失败。',
+        pagination: '提交记录分页',
+        page: '第 {page} 页',
+        previous: '上一页',
+        next: '下一页'
     },
     table: {
         index: '序号',

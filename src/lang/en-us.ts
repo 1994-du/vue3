@@ -75,6 +75,25 @@ const enUs: I18nSchema = {
         uploadSuccess: 'Files uploaded successfully',
         uploadFailed: 'File upload failed'
     },
+    notFound: {
+        title: 'Page not found',
+        description: 'The link may be out of date or the address may be incorrect.',
+        path: 'Requested path',
+        backHome: 'Back to home'
+    },
+    commitLog: {
+        title: 'Commits',
+        branch: 'Branch',
+        message: 'Commit',
+        author: 'Author',
+        date: 'Date',
+        empty: 'No commits found.',
+        loadFailed: 'Could not load commits.',
+        pagination: 'Commit pages',
+        page: 'Page {page}',
+        previous: 'Previous page',
+        next: 'Next page'
+    },
     table: {
         index: 'No.',
         actions: 'Actions',

@@ -1,7 +1,6 @@
 <template>
     <div class="page-heading" :class="{ 'is-actions-only': !title }">
         <div v-if="title" class="page-heading__title">
-            <span class="page-heading__marker" aria-hidden="true"></span>
             <h1>{{ title }}</h1>
         </div>
         <div v-if="$slots.actions" class="page-heading__actions">
@@ -45,14 +44,6 @@ defineProps<{
     display: flex;
     align-items: center;
     gap: 10px;
-}
-
-.page-heading__marker {
-    width: 3px;
-    height: 16px;
-    border-radius: 0;
-    background: var(--brand);
-    flex-shrink: 0;
 }
 
 h1 {

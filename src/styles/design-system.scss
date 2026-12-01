@@ -509,17 +509,13 @@ select:focus-visible {
     -webkit-text-fill-color: var(--brand);
 }
 
-/* 小号全大写标签：终端里承担"面板标题"的角色（COMMITS / BRANCH / PAGE）。 */
 .kicker {
     display: inline-flex;
     align-items: center;
     gap: 0.55em;
-    font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-tertiary);
+    color: var(--text-secondary);
 }
 
 /* data-ink primitives used by the cockpit views */

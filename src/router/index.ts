@@ -50,11 +50,10 @@ router.beforeEach(async to => {
             // 不再静默吞异常，便于定位后端接口问题
             console.error('[sso] 获取当前用户信息失败', error)
         }
-        const defaultPath = await initRoutes(userInfoStore.menus)
-        // 目标页若不在对方菜单路由内，回退到默认首页，避免 404
-        const target = to.name && router.hasRoute(to.name) ? to.path : defaultPath
-        // 清掉 URL 里的 token（避免泄露到历史/referer），进入目标页
-        return { path: target || defaultPath, query: {}, replace: true }
+        await initRoutes(userInfoStore.menus)
+        const query = { ...to.query }
+        delete query.token
+        return { path: to.path, query, hash: to.hash, replace: true }
     }
 
     // ② 错误页直接放行
@@ -70,9 +69,12 @@ router.beforeEach(async to => {
 
     setupTokenExpiryCheck()
 
-    if (userInfoStore.menus.length && (!hasDynamicRoutes() || to.name === ROUTE_MISS_NAME)) {
+    if (userInfoStore.menus.length && !hasDynamicRoutes()) {
         await initRoutes()
-        return { path: to.fullPath, replace: true }
+        // 注册菜单路由后重新匹配一次。仍然命中兜底路由时直接显示 404。
+        if (to.name === ROUTE_MISS_NAME && router.resolve(to.fullPath).name !== ROUTE_MISS_NAME) {
+            return { path: to.path, query: to.query, hash: to.hash, replace: true }
+        }
     }
 
     return true

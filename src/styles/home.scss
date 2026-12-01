@@ -74,29 +74,13 @@
 
 .brand-copy {
     min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-}
-
-.brand-copy strong {
     overflow: hidden;
     color: var(--menu-text-strong);
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.2;
     font-weight: 500;
-    letter-spacing: 0.04em;
     text-overflow: ellipsis;
     white-space: nowrap;
-}
-
-.brand-copy small {
-    color: var(--menu-text-muted);
-    font-family: var(--font-mono);
-    font-size: 9px;
-    line-height: 1.2;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
 }
 
 .menu_scroll_container {
@@ -262,14 +246,6 @@
     font-weight: 600;
 }
 
-.user-copy {
-    min-width: 84px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-}
-
 .user-copy strong {
     max-width: 128px;
     overflow: hidden;
@@ -279,14 +255,7 @@
     font-weight: 500;
     text-overflow: ellipsis;
     white-space: nowrap;
-}
-
-.user-copy small {
-    color: var(--text-tertiary);
-    font-size: 9px;
-    line-height: 1.3;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    display: block;
 }
 
 .user-chevron {
